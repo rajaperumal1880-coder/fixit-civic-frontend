@@ -1157,3 +1157,24 @@ a {
   background: #dcfce7;
   color: #166534;
 }
+
+.map-location-section {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.map-location-section > label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.selected-location-text {
+  margin-top: 12px;
+  padding: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.8;
+}

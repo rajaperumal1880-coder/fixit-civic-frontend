@@ -2,6 +2,7 @@
 import "./App.css";
 import { useCallback, useEffect, useState } from "react";
 import Auth from "./Auth";
+import LocationPicker from "./LocationPicker";
 
 const API_URL = "http://localhost:8080/api";
 
@@ -29,7 +30,12 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
+  const [selectedMapLocation, setSelectedMapLocation] = useState(null);
+  // Camera photo and GPS location
+const [photoFile, setPhotoFile] = useState(null);
+const [photoPreview, setPhotoPreview] = useState("");
+const [gpsLocation, setGpsLocation] = useState(null);
+const [gpsMessage, setGpsMessage] = useState("");
   // Load complaints from the Spring Boot backend.
   const loadComplaints = useCallback(async () => {
     setLoading(true);
@@ -68,7 +74,50 @@ function App() {
     localStorage.removeItem("user");
     setUser(null);
   }
+  // Capture or select a complaint photo.
+function handleImageChange(event) {
+  const file = event.target.files[0];
 
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image.");
+    return;
+  }
+
+  setPhotoFile(file);
+  setPhotoPreview(URL.createObjectURL(file));
+}
+  // Capture the current GPS location.
+function handleGetLocation() {
+  if (!navigator.geolocation) {
+    setGpsMessage("GPS is not supported by this browser.");
+    return;
+  }
+
+  setGpsMessage("Getting your location...");
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const location = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      };
+
+      setGpsLocation(location);
+      setGpsMessage("GPS location captured successfully!");
+    },
+    (error) => {
+      console.error("GPS error:", error);
+      setGpsMessage("Unable to get location. Please allow location access.");
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0,
+    }
+  );
+}
   // Submit a new civic complaint.
   async function handleComplaintSubmit(event) {
     event.preventDefault();
@@ -81,13 +130,14 @@ function App() {
       alert("Please log in again before submitting a complaint.");
       return;
     }
-
-    const complaint = {
-      title: formData.get("title"),
-      category: formData.get("category"),
-      location: formData.get("location"),
-      description: formData.get("description"),
-    };
+const complaint = {
+  title: formData.get("title"),
+  category: formData.get("category"),
+  location: formData.get("location"),
+  description: formData.get("description"),
+  latitude: gpsLocation ? gpsLocation.latitude : null,
+  longitude: gpsLocation ? gpsLocation.longitude : null,
+};
 
     setSubmitting(true);
 
@@ -420,7 +470,76 @@ function App() {
               placeholder="Enter your area or street"
               required
             />
+            <button
+             type="button"
+            className="secondary-button"
+            onClick={handleGetLocation}
+            >
+            📍 Use My Current Location
+            </button>
 
+            {gpsMessage && <p>{gpsMessage}</p>}
+
+            {gpsLocation && (
+              <p>
+                Latitude: {gpsLocation.latitude}
+                <br />
+                Longitude: {gpsLocation.longitude}
+              </p>
+            )}
+            <label>Complaint Photo</label>
+
+<input
+  type="file"
+  id="complaintPhoto"
+  accept="image/*"
+  capture="environment"
+  onChange={handleImageChange}
+  style={{ display: "none" }}
+/>
+
+<button
+  type="button"
+  className="primary-button"
+  onClick={() =>
+    document.getElementById("complaintPhoto").click()
+  }
+>
+  📷 Open Camera
+</button>
+
+{photoPreview && (
+  <div>
+    <img
+      src={photoPreview}
+      alt="Captured complaint"
+      style={{
+        width: "200px",
+        borderRadius: "10px",
+        marginTop: "10px",
+      }}
+    />
+  </div>
+)}
+            <div className="map-location-section">
+  <label>Select Exact Location on Map</label>
+
+  <LocationPicker
+    onLocationSelect={(location) =>
+      setSelectedMapLocation(location)
+    }
+  />
+
+  {selectedMapLocation && (
+    <p className="selected-location-text">
+      Location selected successfully!
+      <br />
+      Latitude: {selectedMapLocation.latitude.toFixed(6)}
+      <br />
+      Longitude: {selectedMapLocation.longitude.toFixed(6)}
+    </p>
+  )}
+</div>
             <label htmlFor="description">Description</label>
             <textarea
               id="description"
