@@ -1,4 +1,4 @@
-
+﻿
 import "./App.css";
 import { useCallback, useEffect, useState } from "react";
 import Auth from "./Auth";
@@ -7,10 +7,10 @@ import LocationPicker from "./LocationPicker";
 const API_URL = "http://localhost:8080/api";
 
 const categories = [
-  { icon: "🛣️", name: "Roads & Potholes", color: "#e8efff" },
-  { icon: "💧", name: "Water Supply", color: "#e2f6ff" },
-  { icon: "💡", name: "Street Lights", color: "#fff3d6" },
-  { icon: "🗑️", name: "Garbage & Waste", color: "#e4f8e9" },
+  { icon: "ðŸ›£ï¸", name: "Roads & Potholes", color: "#e8efff" },
+  { icon: "ðŸ’§", name: "Water Supply", color: "#e2f6ff" },
+  { icon: "ðŸ’¡", name: "Street Lights", color: "#fff3d6" },
+  { icon: "ðŸ—‘ï¸", name: "Garbage & Waste", color: "#e4f8e9" },
 ];
 
 function App() {
@@ -32,14 +32,12 @@ function App() {
   const [submitting, setSubmitting] = useState(false);
   const [selectedMapLocation, setSelectedMapLocation] = useState(null);
   // Camera photo and GPS location
-const [photoFile, setPhotoFile] = useState(null);
+
 const [photoPreview, setPhotoPreview] = useState("");
 const [gpsLocation, setGpsLocation] = useState(null);
 const [gpsMessage, setGpsMessage] = useState("");
   // Load complaints from the Spring Boot backend.
   const loadComplaints = useCallback(async () => {
-    setLoading(true);
-    setError("");
 
     try {
       const response = await fetch(`${API_URL}/complaints`);
@@ -85,7 +83,7 @@ function handleImageChange(event) {
     return;
   }
 
-  setPhotoFile(file);
+
   setPhotoPreview(URL.createObjectURL(file));
 }
   // Capture the current GPS location.
@@ -333,7 +331,7 @@ const complaint = {
 
             <div className="hero-actions">
               <a className="primary-button" href="#report">
-                Report a Complaint <span>→</span>
+                Report a Complaint <span>â†’</span>
               </a>
               <a className="secondary-button" href="#track">
                 Track an Issue
@@ -341,8 +339,8 @@ const complaint = {
             </div>
 
             <div className="hero-note">
-              <span>✓</span> Easy reporting
-              <span>✓</span> Transparent tracking
+              <span>âœ“</span> Easy reporting
+              <span>âœ“</span> Transparent tracking
             </div>
           </div>
 
@@ -356,7 +354,7 @@ const complaint = {
                   <span className="small-label">COMMUNITY FIRST</span>
                   <h3>A better city starts here.</h3>
                 </div>
-                <span className="city-symbol">⌂</span>
+                <span className="city-symbol">âŒ‚</span>
               </div>
 
               <div className="city-illustration">
@@ -373,7 +371,7 @@ const complaint = {
               </div>
 
               <div className="city-card-bottom">
-                <span className="mini-check">✓</span>
+                <span className="mini-check">âœ“</span>
                 <div>
                   <strong>Every issue matters</strong>
                   <p>Your report can make a difference.</p>
@@ -382,7 +380,7 @@ const complaint = {
             </div>
 
             <div className="floating-badge">
-              <span>📍</span>
+              <span>ðŸ“</span>
               <div>
                 <strong>See it. Report it.</strong>
                 <p>Help your community</p>
@@ -418,7 +416,7 @@ const complaint = {
                 </span>
 
                 <strong>{category.name}</strong>
-                <span className="category-arrow">↗</span>
+                <span className="category-arrow">â†—</span>
               </a>
             ))}
           </div>
@@ -475,7 +473,7 @@ const complaint = {
             className="secondary-button"
             onClick={handleGetLocation}
             >
-            📍 Use My Current Location
+            ðŸ“ Use My Current Location
             </button>
 
             {gpsMessage && <p>{gpsMessage}</p>}
@@ -505,7 +503,7 @@ const complaint = {
     document.getElementById("complaintPhoto").click()
   }
 >
-  📷 Open Camera
+  ðŸ“· Open Camera
 </button>
 
 {photoPreview && (
@@ -554,7 +552,7 @@ const complaint = {
               type="submit"
               disabled={submitting}
             >
-              {submitting ? "Submitting..." : "Submit Complaint →"}
+              {submitting ? "Submitting..." : "Submit Complaint â†’"}
             </button>
           </form>
         </section>
@@ -578,7 +576,7 @@ const complaint = {
             />
 
             <button className="primary-button" type="submit">
-              Track Issue →
+              Track Issue â†’
             </button>
           </form>
         </section>
@@ -634,7 +632,7 @@ const complaint = {
               onClick={loadComplaints}
               disabled={loading}
             >
-              {loading ? "Refreshing..." : "↻ Refresh"}
+              {loading ? "Refreshing..." : "â†» Refresh"}
             </button>
           </div>
 
@@ -770,10 +768,14 @@ const complaint = {
         </a>
 
         <p>Small actions. Better cities. Stronger communities.</p>
-        <span>© 2026 FixIt Civic Complaint Tracker</span>
+        <span>Â© 2026 FixIt Civic Complaint Tracker</span>
       </footer>
     </div>
   );
 }
 
 export default App;
+
+
+
+
